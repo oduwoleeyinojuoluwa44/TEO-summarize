@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "TeoSummarize",
+  "version": "1.0",
+  "description": "Summarizes the current webpage using AI.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "host_permissions": [
+    "https://server-ochre-psi-26.vercel.app/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://server-ochre-psi-26.vercel.app"
+  }
+}
