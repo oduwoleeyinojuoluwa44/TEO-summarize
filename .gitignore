@@ -1,0 +1,6 @@
+server/node_modules/
+server/.env
+server/*.log
+server/.vercel/
+.DS_Store
+Thumbs.db
